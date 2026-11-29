@@ -86,6 +86,40 @@ h2 { font: 600 clamp(1.8rem, 3.4vw, 2.4rem)/1.1 var(--serif); margin: 0 0 8px; l
 .grid article > p:nth-of-type(2) { color: var(--muted); font-size: .95rem; }
 .cert { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
 
+
+/* Snake path: rows of two, direction flips each row, newest first */
+.snake { position: relative; margin-top: 56px; padding: 0 36px; }
+.snake-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.snake-bg { fill: none; stroke: var(--line); stroke-width: 3; }
+.snake-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.stops { list-style: none; margin: 0; padding: 0; position: relative;
+  display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; column-gap: 56px; row-gap: 72px; }
+.stop { position: relative; padding-top: 34px; }
+.stop:nth-child(4n+3) { grid-column: 2; }
+.stop:nth-child(4n+4) { grid-column: 1; grid-row: span 1; }
+.stop .dot { position: absolute; top: 0; left: 50%; margin-left: -10px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--paper); border: 3px solid var(--accent); z-index: 1; }
+.stop.reached .dot { background: var(--accent); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; height: 100%;
+  opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+.stop.reached .card { opacity: 1; transform: none; }
+.card .when { font: 500 .8rem/1.4 var(--mono); color: var(--accent); margin: 0 0 8px; }
+.card h3 { font: 600 1.35rem/1.2 var(--serif); margin: 0 0 8px; }
+.card p { margin: 0 0 10px; }
+.card > p:nth-of-type(3) { color: var(--muted); font-size: .95rem; }
+.card .tags { margin: 0; }
+.card .shot { display: block; margin: 4px 0 14px; border-radius: 10px; }
+.start { text-align: center; font: 500 .8rem/1 var(--mono); color: var(--muted); margin: 40px 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .card { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 760px) {
+  .snake { padding: 0 0 0 30px; }
+  .stops { grid-template-columns: 1fr; row-gap: 36px; }
+  .stop, .stop:nth-child(4n+3), .stop:nth-child(4n+4) { grid-column: 1; padding-top: 0; }
+  .stop .dot { left: -30px; margin-left: 0; top: 22px; }
+}
+
 /* Skills + plans */
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .cols h3 { font-size: 1rem; margin: 0 0 8px; }
@@ -124,7 +158,7 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: .9rem; }
     </ul>
     <div class="now">
       <div><b>5 years</b><span>Odoo 14 to 20, Python, PostgreSQL</span></div>
-      <div><b>9 systems</b><span>Shipped or co-built, from schools to AI agents</span></div>
+      <div><b>9 systems</b><span>Shipped or co-built, 2021 to now</span></div>
       <div><b>Open to</b><span>Malaysia or remote, Odoo + integration + AI roles</span></div>
     </div>
   </div>
@@ -134,71 +168,120 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: .9rem; }
 <section id="projects">
   <div class="wrap">
     <h2>Selected work</h2>
-    <p class="lede">Systems I built or co-built. Client work is described without names.</p>
-
-    <div class="proj">
-      <div class="shots">
-        <a class="shot" href="https://yuanfen.fslabsteam.com"><img src="assets/yuanfen.jpg" alt="Yuanfen landing page" loading="lazy"></a>
-        <div class="shot"><img src="assets/yuanfen-signup.jpg" alt="Yuanfen sign-up page" loading="lazy"></div>
-      </div>
-      <div>
-        <p class="label">PERSONAL · ODOO 20 · LIVE</p>
-        <h3>Yuanfen</h3>
-        <p>A dating platform where every member is vouched for by a friend. Built as an Odoo 20 module: public sign-up and log-in, onboarding with photo upload, a link a friend fills in to vouch, and an admin queue to approve or block members.</p>
-        <p class="note">Python, QWeb, SCSS, Odoo portal and auth_signup, PostgreSQL, nginx on a VPS. Eight automated tests cover sign-up, validation, vouching and approval.</p>
-        <p class="proof"><a href="https://yuanfen.fslabsteam.com">yuanfen.fslabsteam.com →</a></p>
-      </div>
-    </div>
-
-    <div class="grid">
-      <article>
-        <p class="label">AI · CO-BUILT</p>
-        <h4>AI agent backend connected to Odoo</h4>
-        <p>FastAPI and ChromaDB RAG with a LangGraph agent. Business processes in Odoo became agent tools; the live answer streams into Odoo, and a human can take over WhatsApp or SMS conversations mid-chat.</p>
-        <p><span class="tag">FastAPI</span><span class="tag">RAG</span><span class="tag">LangGraph</span><span class="tag">Twilio</span><span class="tag">SSE</span></p>
-      </article>
-      <article>
-        <p class="label">ODOO 16 · EDUCATION</p>
-        <h4>Asset platform for 28 schools</h4>
-        <p>Asset registry by school and room, inventory numbers, barcode labels and a QR asset-check portal, on servers I ran on Google Cloud with 99.8% uptime.</p>
-        <p><span class="tag">Odoo 16</span><span class="tag">QR</span><span class="tag">GCP</span></p>
-      </article>
-      <article>
-        <p class="label">ODOO · PROPERTY</p>
-        <h4>Property sales and construction</h4>
-        <p>Payment milestones per unit, weighted construction progress, vendor-bill controls and tiered approvals. 3,700+ lines of Python in a custom module running in production. Earlier: UTM lead attribution, unit holds and booking fees.</p>
-        <p><span class="tag">Odoo</span><span class="tag">Accounting</span><span class="tag">CRM</span></p>
-      </article>
-      <article>
-        <p class="label">IOT · MANUFACTURING</p>
-        <h4>Shop floor to ERP</h4>
-        <p>NFC card readers and digital scales connected to the ERP over MQTT, so work orders and production records are written as work happens instead of typed in later.</p>
-        <p><span class="tag">MQTT</span><span class="tag">NFC</span><span class="tag">REST</span></p>
-      </article>
-      <article>
-        <p class="label">ODOO 20 · INTEGRATION</p>
-        <h4>Leads API, WhatsApp outbox and eKYC</h4>
-        <p>A Bearer-authenticated REST API that turns enquiries into CRM leads and exchanges WhatsApp messages through an outbox, a reusable eKYC module with manual review, and a self-service registration and payment portal.</p>
-        <p><span class="tag">Odoo 20</span><span class="tag">REST</span><span class="tag">WhatsApp</span></p>
-      </article>
-      <article>
-        <p class="label">AI · THESIS</p>
-        <h4>Odoo AI chatbot</h4>
-        <p>Agents that read live ERP data under the user's own access rights, with RAG and tracing in Langfuse.</p>
-        <p><span class="tag">LangGraph</span><span class="tag">ChromaDB</span><span class="tag">Langfuse</span></p>
-      </article>
-      <article>
-        <p class="label">PERSONAL · ODOO 19</p>
-        <h4>Social posting from Odoo</h4>
-        <p>A module plus a small scheduler service that posts videos to Threads, Instagram, LinkedIn and YouTube at each account's peak hours and syncs results back.</p>
-        <p><span class="tag">Odoo 19</span><span class="tag">systemd</span><span class="tag">APIs</span></p>
-      </article>
-      <article>
-        <p class="label">PERSONAL · ODOO</p>
-        <h4>WhatsApp and CRM inside Odoo</h4>
-        <p>WhatsApp messaging with several numbers per company, and leads created from chats with AI help.</p>
-        <p><span class="tag">Odoo</span><span class="tag">WhatsApp</span><span class="tag">AI</span></p>
-      </article>
+    <p class="lede">Newest at the top. Scroll down to go back in time. Client work is described without names.</p>
+    <div class="snake">
+      <svg class="snake-svg" aria-hidden="true"><path class="snake-bg"/><path class="snake-line"/></svg>
+      <ol class="stops">
+      <li class="stop">
+        <span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <p class="when">Nov 2026</p>
+          <a class="shot" href="https://yuanfen.fslabsteam.com"><img src="assets/yuanfen.jpg" alt="Yuanfen" loading="lazy"></a>
+          <p class="label">PERSONAL · ODOO 20 · LIVE</p>
+          <h3>Yuanfen</h3>
+          <p>A dating platform where every member is vouched for by a friend. Public sign-up and log-in, onboarding with photo upload, a link a friend fills in to vouch, and an admin queue to approve or block members. Eight automated tests.</p>
+          <p class="tags"><span class="tag">Odoo 20</span><span class="tag">QWeb</span><span class="tag">SCSS</span><span class="tag">nginx</span></p>
+          <p class="proof"><a href="https://yuanfen.fslabsteam.com">yuanfen.fslabsteam.com →</a></p>
+        </article>
+      </li>
+      <li class="stop">
+        <span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <p class="when">2026</p>
+          
+          <p class="label">PERSONAL · ODOO 19</p>
+          <h3>Social posting from Odoo</h3>
+          <p>A module plus a small scheduler service that posts videos to Threads, Instagram, LinkedIn and YouTube at each account's peak hours and syncs results back.</p>
+          <p class="tags"><span class="tag">Odoo 19</span><span class="tag">systemd</span><span class="tag">APIs</span></p>
+          
+        </article>
+      </li>
+      <li class="stop">
+        <span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <p class="when">2026</p>
+          
+          <p class="label">PERSONAL · ODOO</p>
+          <h3>WhatsApp and CRM inside Odoo</h3>
+          <p>WhatsApp messaging with several numbers per company, and leads created from chats with AI help.</p>
+          <p class="tags"><span class="tag">Odoo</span><span class="tag">WhatsApp</span><span class="tag">AI</span></p>
+          
+        </article>
+      </li>
+      <li class="stop">
+        <span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <p class="when">Jun 2026 – now</p>
+          
+          <p class="label">ODOO 20 · INTEGRATION</p>
+          <h3>Leads API, WhatsApp outbox and eKYC</h3>
+          <p>A Bearer-authenticated REST API that turns enquiries into CRM leads and exchanges WhatsApp messages through an outbox, a reusable eKYC module with manual review, and a self-service registration and payment portal.</p>
+          <p class="tags"><span class="tag">Odoo 20</span><span class="tag">REST</span><span class="tag">WhatsApp</span></p>
+          
+        </article>
+      </li>
+      <li class="stop">
+        <span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <p class="when">2025 – 2026</p>
+          
+          <p class="label">AI · CO-BUILT</p>
+          <h3>AI agent backend connected to Odoo</h3>
+          <p>FastAPI and ChromaDB RAG with a LangGraph agent. Business processes in Odoo became agent tools; the live answer streams into Odoo, and a human can take over WhatsApp or SMS conversations mid-chat.</p>
+          <p class="tags"><span class="tag">FastAPI</span><span class="tag">RAG</span><span class="tag">LangGraph</span><span class="tag">Twilio</span></p>
+          
+        </article>
+      </li>
+      <li class="stop">
+        <span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <p class="when">2025 – 2026</p>
+          
+          <p class="label">AI · THESIS</p>
+          <h3>Odoo AI chatbot</h3>
+          <p>Agents that read live ERP data under the user's own access rights, with RAG and tracing in Langfuse.</p>
+          <p class="tags"><span class="tag">LangGraph</span><span class="tag">ChromaDB</span><span class="tag">Langfuse</span></p>
+          
+        </article>
+      </li>
+      <li class="stop">
+        <span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <p class="when">2024 – 2026</p>
+          
+          <p class="label">ODOO · PROPERTY</p>
+          <h3>Property sales and construction</h3>
+          <p>Payment milestones per unit, weighted construction progress, vendor-bill controls and tiered approvals: 3,700+ lines of Python running in production. Earlier: UTM lead attribution, unit holds and booking fees.</p>
+          <p class="tags"><span class="tag">Odoo</span><span class="tag">Accounting</span><span class="tag">CRM</span></p>
+          
+        </article>
+      </li>
+      <li class="stop">
+        <span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <p class="when">2024 – 2025</p>
+          
+          <p class="label">IOT · MANUFACTURING</p>
+          <h3>Shop floor to ERP</h3>
+          <p>NFC card readers and digital scales connected to the ERP over MQTT, so work orders and production records are written as work happens.</p>
+          <p class="tags"><span class="tag">MQTT</span><span class="tag">NFC</span><span class="tag">REST</span></p>
+          
+        </article>
+      </li>
+      <li class="stop">
+        <span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <p class="when">2021 – 2024</p>
+          
+          <p class="label">ODOO 16 · EDUCATION</p>
+          <h3>Asset platform for 28 schools</h3>
+          <p>Asset registry by school and room, inventory numbers, barcode labels and a QR asset-check portal, on servers I ran on Google Cloud with 99.8% uptime.</p>
+          <p class="tags"><span class="tag">Odoo 16</span><span class="tag">QR</span><span class="tag">GCP</span></p>
+          
+        </article>
+      </li>
+      </ol>
+      <p class="start">2021 · where it started</p>
     </div>
     <p class="note cert">Certified: Odoo 19 Functional (Odoo S.A., no. 0001250693, Oct 2026). Bachelor of Informatics, Universitas Ciputra, 2026.</p>
   </div>
@@ -232,5 +315,73 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: .9rem; }
 <footer>
   <div class="wrap">Fiko Aditama · Surabaya, Indonesia · <a href="https://www.linkedin.com/in/fiko-aditama">LinkedIn</a> · <a href="https://github.com/fico-aditama">GitHub</a></div>
 </footer>
+<script>
+(function () {
+  var snake = document.querySelector('.snake');
+  if (!snake) return;
+  var svg = snake.querySelector('.snake-svg');
+  var bg = svg.querySelector('.snake-bg');
+  var line = svg.querySelector('.snake-line');
+  var stops = Array.prototype.slice.call(snake.querySelectorAll('.stop'));
+  var length = 0;
+
+  function points() {
+    var box = snake.getBoundingClientRect();
+    return stops.map(function (stop) {
+      var d = stop.querySelector('.dot').getBoundingClientRect();
+      return { x: d.left + d.width / 2 - box.left, y: d.top + d.height / 2 - box.top };
+    });
+  }
+
+  function build() {
+    var p = points();
+    if (!p.length) return;
+    var w = snake.clientWidth, h = snake.clientHeight;
+    var mobile = window.matchMedia('(max-width: 760px)').matches;
+    var d = 'M ' + p[0].x + ' ' + p[0].y;
+    for (var i = 1; i < p.length; i++) {
+      var a = p[i - 1], b = p[i];
+      if (mobile || Math.abs(a.y - b.y) < 4) {
+        d += ' L ' + b.x + ' ' + b.y;                    // same row: straight across
+      } else {
+        // Row ends: run out to the edge, swing down in a U, come back in.
+        var edge = a.x > w / 2 ? w - 6 : 6;
+        var r = Math.min(40, (b.y - a.y) / 2);
+        var dir = edge > a.x ? 1 : -1;
+        d += ' L ' + (edge - dir * r) + ' ' + a.y;
+        d += ' Q ' + edge + ' ' + a.y + ' ' + edge + ' ' + (a.y + r);
+        d += ' L ' + edge + ' ' + (b.y - r);
+        d += ' Q ' + edge + ' ' + b.y + ' ' + (edge - dir * r) + ' ' + b.y;
+        d += ' L ' + b.x + ' ' + b.y;
+      }
+    }
+    d += ' L ' + p[p.length - 1].x + ' ' + (h - 4);
+    bg.setAttribute('d', d);
+    line.setAttribute('d', d);
+    length = line.getTotalLength();
+    line.style.strokeDasharray = length;
+    progress();
+  }
+
+  function progress() {
+    var box = snake.getBoundingClientRect();
+    var view = window.innerHeight * 0.75;
+    var done = Math.min(1, Math.max(0, (view - box.top) / box.height));
+    line.style.strokeDashoffset = length * (1 - done);
+    var p = points();
+    stops.forEach(function (stop, i) {
+      if (box.top + p[i].y < view + 60) stop.classList.add('reached');
+    });
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stops.forEach(function (s) { s.classList.add('reached'); });
+  }
+  window.addEventListener('scroll', progress, { passive: true });
+  window.addEventListener('resize', build);
+  window.addEventListener('load', build);
+  build();
+})();
+</script>
 </body>
 </html>
