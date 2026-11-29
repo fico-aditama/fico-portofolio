@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiko Aditama, Odoo &amp; Integration Developer</title>
+<meta name="description" content="Track record of Fiko Aditama: five years of Odoo, Python and integration work, from school asset systems to AI agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --paper: #f7f5f0;
+  --card: #ffffff;
+  --ink: #1d1c1a;
+  --muted: #66625b;
+  --line: #e2ddd3;
+  --accent: #1f5c4a;
+  --accent-soft: #e3eee9;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161614; --card: #1f1e1b; --ink: #eeebe4; --muted: #a7a197;
+    --line: #34322d; --accent: #7cc4aa; --accent-soft: #23332d;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+a { color: var(--accent); text-underline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Top */
+header.top { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+.name { font: 600 clamp(2.6rem, 6vw, 4.2rem)/1.02 var(--serif); letter-spacing: -0.02em; margin: 0 0 14px; }
+.role { font-size: 1.2rem; color: var(--muted); margin: 0 0 24px; max-width: 46rem; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.links a { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; }
+.links a:hover { border-color: var(--accent); color: var(--accent); }
+.now { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.now div { padding-top: 12px; border-top: 2px solid var(--ink); }
+.now b { display: block; font: 600 1.6rem/1.1 var(--serif); }
+.now span { color: var(--muted); font-size: .92rem; }
+
+section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+h2 { font: 600 clamp(1.8rem, 3.4vw, 2.4rem)/1.1 var(--serif); margin: 0 0 8px; letter-spacing: -0.01em; }
+.lede { color: var(--muted); margin: 0 0 40px; max-width: 40rem; }
+
+/* Timeline */
+.tl { list-style: none; margin: 0; padding: 0; position: relative; }
+.tl::before { content: ""; position: absolute; left: 176px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+.tl > li { display: grid; grid-template-columns: 176px 1fr; gap: 0 36px; padding: 0 0 40px; position: relative; }
+.tl > li::after { content: ""; position: absolute; left: 172px; top: 9px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--accent); }
+.tl > li.major::after { background: var(--accent); }
+.when { font: 500 .82rem/1.5 var(--mono); color: var(--muted); padding-top: 3px; }
+.what h3 { font: 600 1.15rem/1.35 var(--sans); margin: 0; }
+.what .org { color: var(--muted); margin: 2px 0 10px; font-size: .95rem; }
+.what ul { margin: 0 0 10px; padding-left: 18px; }
+.what ul li { margin-bottom: 4px; }
+.tag { display: inline-block; font: 500 .72rem/1 var(--mono); color: var(--accent); background: var(--accent-soft);
+  padding: 5px 8px; border-radius: 5px; margin: 0 6px 6px 0; }
+.proof { font-size: .9rem; font-weight: 600; }
+.note { font-size: .85rem; color: var(--muted); }
+
+/* Projects */
+.proj { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+.shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+.shot img { display: block; width: 100%; height: auto; }
+.shots { display: grid; gap: 14px; }
+.proj h3 { font: 600 1.7rem/1.15 var(--serif); margin: 0 0 10px; }
+.label { font: 500 .75rem/1 var(--mono); color: var(--muted); letter-spacing: .02em; margin: 0 0 10px; }
+.more { margin-top: 48px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+.more div { padding: 18px 0; border-top: 1px solid var(--line); }
+.more h4 { margin: 0 0 4px; font-size: 1rem; }
+.more p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+/* Skills + plans */
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.cols h3 { font-size: 1rem; margin: 0 0 8px; }
+.cols p { margin: 0; color: var(--muted); font-size: .95rem; }
+.plans { list-style: none; padding: 0; margin: 0; counter-reset: p; }
+.plans li { counter-increment: p; display: grid; grid-template-columns: 48px 1fr; padding: 18px 0; border-top: 1px solid var(--line); }
+.plans li::before { content: "0" counter(p); font: 500 .85rem/1.6 var(--mono); color: var(--accent); }
+.plans b { display: block; }
+.plans span { color: var(--muted); font-size: .95rem; }
+
+footer { padding: 40px 0 64px; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  header.top { padding: 48px 0 36px; }
+  .now { grid-template-columns: 1fr; gap: 12px; }
+  section { padding: 56px 0; }
+  .tl::before { left: 4px; }
+  .tl li { grid-template-columns: 1fr; padding-left: 26px; }
+  .tl > li::after { left: 0; }
+  .when { margin-bottom: 4px; }
+  .proj, .more, .cols { grid-template-columns: 1fr; gap: 28px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1 class="name">Fiko Aditama</h1>
+    <p class="role">Odoo &amp; integration developer. Five years of building business systems in Python and PostgreSQL, from a 28-school asset platform to AI agents that work inside Odoo.</p>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/fiko-aditama">LinkedIn</a></li>
+      <li><a href="https://github.com/fico-aditama">GitHub</a></li>
+      <li><a href="#work">Track record</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+    <div class="now">
+      <div><b>5 years</b><span>Odoo 14 to 20, Python, PostgreSQL</span></div>
+      <div><b>6 roles</b><span>From support engineer to technical lead, since 2021</span></div>
+      <div><b>Open to</b><span>Malaysia or remote, Odoo + integration + AI roles</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="work">
+  <div class="wrap">
+    <h2>Track record</h2>
+    <p class="lede">Oldest first. Client names are left out where the work is under contract.</p>
+    <ol class="tl">
+      <li>
+        <div class="when">2021</div>
+        <div class="what">
+          <h3>Data Analyst track</h3>
+          <p class="org">Generasi GIGIH 1.0</p>
+          <span class="tag">SQL</span><span class="tag">Python</span>
+        </div>
+      </li>
+      <li class="major">
+        <div class="when">Sep 2021 – Apr 2024</div>
+        <div class="what">
+          <h3>IT Cloud, Application &amp; Support Engineer</h3>
+          <p class="org">PT Visiniaga Mitra Kreasindo, Surabaya</p>
+          <ul>
+            <li>Built an Odoo 16 asset platform for a school foundation: registry by school and room, inventory numbers, barcode labels, a QR asset-check portal.</li>
+            <li>Ran the production servers on Google Cloud Compute Engine (Ubuntu, Nginx, SSL, backups).</li>
+            <li>28 schools on one Odoo platform, 99.8% uptime.</li>
+          </ul>
+          <span class="tag">Odoo 16</span><span class="tag">GCP</span><span class="tag">Nginx</span>
+        </div>
+      </li>
+      <li>
+        <div class="when">2022 – 2023</div>
+        <div class="what">
+          <h3>Full Stack Data Analytics</h3>
+          <p class="org">RevoU</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">2024</div>
+        <div class="what">
+          <h3>Independent Study: Cloud ERP Odoo, System Integration, AI &amp; Data Science</h3>
+          <p class="org">Kampus Merdeka</p>
+        </div>
+      </li>
+      <li class="major">
+        <div class="when">Jun – Sep 2024</div>
+        <div class="what">
+          <h3>ERP Analyst &amp; IT Programmer</h3>
+          <p class="org">Prime Force Indonesia, Tangerang</p>
+          <ul>
+            <li>Property sales and CRM on Odoo 16: lead attribution by UTM source and campaign per site, unit holds, pre-booking with booking fees.</li>
+            <li>Scheduled jobs that release expired unit holds and flag leads with no follow-up.</li>
+          </ul>
+          <span class="tag">Odoo 16</span><span class="tag">CRM</span>
+        </div>
+      </li>
+      <li class="major">
+        <div class="when">Oct 2024 – Jul 2025</div>
+        <div class="what">
+          <h3>IT Developer (Odoo), IoT &amp; Systems Integration</h3>
+          <p class="org">Kapitmas, Bali</p>
+          <ul>
+            <li>REST APIs between the ERP and outside systems.</li>
+            <li>NFC card readers and digital scales connected to the ERP over MQTT, so production records are written as work happens.</li>
+            <li>Profiled and refactored slow parts of the ERP request path.</li>
+          </ul>
+          <span class="tag">Odoo</span><span class="tag">MQTT</span><span class="tag">IoT</span><span class="tag">REST</span>
+        </div>
+      </li>
+      <li class="major">
+        <div class="when">Jun 2025 – Sep 2026</div>
+        <div class="what">
+          <h3>R&amp;D Software Engineer</h3>
+          <p class="org">Gleematic, Singapore (remote)</p>
+          <ul>
+            <li>Co-built GIA, the company AI backend: FastAPI and ChromaDB RAG with a LangGraph agent and tool calling.</li>
+            <li>Built the Odoo side of the agent: business processes as agent tools, agent profiles, cases that keep context.</li>
+            <li>Live SSE stream relayed into Odoo; WhatsApp and SMS (Twilio) with human takeover of live conversations.</li>
+            <li>Idempotent PostgreSQL migrations that are safe to rerun on a live database.</li>
+          </ul>
+          <span class="tag">FastAPI</span><span class="tag">RAG</span><span class="tag">LangGraph</span><span class="tag">Twilio</span><span class="tag">Odoo</span>
+        </div>
+      </li>
+      <li class="major">
+        <div class="when">Sep 2025 – Aug 2026</div>
+        <div class="what">
+          <h3>Technical Lead, Odoo (project-based)</h3>
+          <p class="org">FS Labs</p>
+          <ul>
+            <li>Property sales and construction module for a developer: payment milestones per unit, weighted construction progress, vendor-bill controls.</li>
+            <li>Tiered approvals, receivables aging, purchase requests and scheduled data sync.</li>
+            <li>3,700+ lines of Python in a custom module running in production; owned delivery from requirements to post-release fixes.</li>
+          </ul>
+          <span class="tag">Odoo</span><span class="tag">Accounting</span><span class="tag">Lead</span>
+        </div>
+      </li>
+      <li class="major">
+        <div class="when">Jun 2026 – now</div>
+        <div class="what">
+          <h3>Odoo &amp; Integration Developer</h3>
+          <p class="org">Freelance, remote</p>
+          <ul>
+            <li>Odoo 20 REST API with Bearer authentication that turns enquiries into CRM leads and exchanges WhatsApp messages through an outbox.</li>
+            <li>A reusable eKYC module (QR flow, manual review, audit trail) and a self-service registration and payment portal.</li>
+            <li>Python and PostgreSQL backends for a multi-company case management platform in Malaysia.</li>
+          </ul>
+          <span class="tag">Odoo 20</span><span class="tag">REST</span><span class="tag">WhatsApp</span>
+        </div>
+      </li>
+      <li>
+        <div class="when">Sep 2026</div>
+        <div class="what">
+          <h3>Bachelor of Informatics</h3>
+          <p class="org">Universitas Ciputra Surabaya, 2022 – 2026</p>
+          <p class="note">Thesis: an Odoo AI chatbot (FastAPI, LangGraph, ChromaDB, Langfuse) that reads live ERP data under the user's own access rights.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Oct 2026</div>
+        <div class="what">
+          <h3>Odoo 19 Functional Certification</h3>
+          <p class="org">Odoo S.A., certificate no. 0001250693</p>
+        </div>
+      </li>
+      <li class="major">
+        <div class="when">Nov 2026</div>
+        <div class="what">
+          <h3>Yuanfen, a personal product on Odoo 20</h3>
+          <p class="org">Personal project</p>
+          <p class="proof"><a href="https://yuanfen.fslabsteam.com">See it live →</a></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Personal projects</h2>
+    <p class="lede">Built on my own time, separate from client work.</p>
+    <div class="proj">
+      <div class="shots">
+        <a class="shot" href="https://yuanfen.fslabsteam.com"><img src="assets/yuanfen.jpg" alt="Yuanfen landing page" loading="lazy"></a>
+        <div class="shot"><img src="assets/yuanfen-signup.jpg" alt="Yuanfen sign-up page" loading="lazy"></div>
+      </div>
+      <div>
+        <p class="label">ODOO 20 · LIVE</p>
+        <h3>Yuanfen</h3>
+        <p>A dating platform where every member is vouched for by a friend. Built as an Odoo 20 module: public sign-up and log-in, an onboarding flow with photo upload, a link a friend fills in to vouch, and an admin queue to approve or block members.</p>
+        <p class="note">Python, QWeb, SCSS, Odoo portal and auth_signup, PostgreSQL, nginx on a VPS. Eight automated tests cover sign-up, validation, vouching and approval.</p>
+        <p class="proof"><a href="https://yuanfen.fslabsteam.com">yuanfen.fslabsteam.com</a></p>
+      </div>
+    </div>
+    <div class="more">
+      <div>
+        <h4>Social posting from Odoo</h4>
+        <p>Odoo 19 module plus a small scheduler service that posts videos to Threads, Instagram, LinkedIn and YouTube at each account's peak hours and syncs results back.</p>
+      </div>
+      <div>
+        <h4>WhatsApp and CRM for Odoo</h4>
+        <p>WhatsApp messaging inside Odoo with several numbers per company, and leads created from chats with AI help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What I work with</h2>
+    <p class="lede">Day to day, in roughly this order.</p>
+    <div class="cols">
+      <div><h3>Backend</h3><p>Python, Odoo 14–20, FastAPI, PostgreSQL, REST APIs and webhooks, Bearer auth, pytest.</p></div>
+      <div><h3>AI</h3><p>Agents with tool calling, RAG, embeddings, LangGraph, ChromaDB and pgvector, Langfuse tracing, Whisper.</p></div>
+      <div><h3>Delivery</h3><p>Git, Linux, Nginx, Google Cloud Compute Engine, systemd, Docker for local work, Claude Code daily.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Next</h2>
+    <p class="lede">Where this is going in 2027.</p>
+    <ol class="plans">
+      <li><div><b>Odoo + integration + AI specialist</b><span>Fewer generic builds, more work where Odoo has to talk to other systems and to AI agents.</span></div></li>
+      <li><div><b>Malaysian e-invoicing from Odoo</b><span>A working demo that submits invoices from Odoo to the MyInvois sandbox.</span></div></li>
+      <li><div><b>Malaysia or remote</b><span>Looking for a role in Kuala Lumpur or a remote team.</span></div></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Fiko Aditama · Surabaya, Indonesia · <a href="https://www.linkedin.com/in/fiko-aditama">LinkedIn</a> · <a href="https://github.com/fico-aditama">GitHub</a></div>
+</footer>
+</body>
+</html>
